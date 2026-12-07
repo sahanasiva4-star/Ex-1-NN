@@ -37,38 +37,50 @@ STEP 5:Normalizing the data<BR>
 STEP 6:Splitting the data into test and train<BR>
 
 ##  PROGRAM:
-# Importing Libraries
+```
+from google.colab import files
+import pandas as pd
 import io
 from sklearn.preprocessing import StandardScaler
 from sklearn.preprocessing import MinMaxScaler
 from sklearn.model_selection import train_test_split
-df=pd.read_csv("Churn_Modelling.csv",index_col="RowNumber")         # Read the dataset from drive
-df.head()
- # Finding Missing Values
-df.isnull().sum()
 
- # Check For Duplicates
-print(df.duplicated().sum())
+df=pd.read_csv(r"/content/Churn_Modelling.csv")
+print(df)
 
-# Remove Unnecessary Columns
-df=df.drop(['Surname', 'Geography','Gender'], axis=1) 
-# Normalize the dataset
-scaler=StandardScaler()                                
-df=pd.DataFrame(scaler.fit_transform(df))
-df.head()
+x=df.iloc[:,:-1].values
+print(x)
 
-# Split the dataset into input and output
-X,Y=df.iloc[:,:-1].values ,df.iloc[:,-1].values  
+y=df.iloc[:,-1].values
+print(y)
 
- # Splitting the data for training & Testing
-print('Input:\n',X,'\nOutput:\n',Y) 
-Xtrain,Xtest,Ytrain,Ytest = train_test_split(X, Y, test_size=0.2)  
+print(df.isnull().sum())
 
-# X Train and Test
-print("Xtrain:\n" ,Xtrain, "\nXtest:\n", Xtest)    
+df.fillna(df.mean(numeric_only=True).round(1), inplace=True)
+print(df.isnull().sum())
+y=df.iloc[:,-1].values
+print(y)
 
-# Y Train and Test
-print("\nYtrain:\n" ,Ytrain, "\nYtest:\n", Ytest)
+df.duplicated()
+
+print(df['EstimatedSalary'].describe())
+
+# Select only numeric columns for scaling
+numeric_cols = df.select_dtypes(include=['number']).columns
+df_numeric = df[numeric_cols]
+
+scaler=MinMaxScaler()
+df1=pd.DataFrame(scaler.fit_transform(df_numeric))
+print(df1)
+X_train,X_test,y_train,y_test=train_test_split(x,y,test_size=0.2)
+
+print(X_train)
+print(len(X_train))
+print(X_test)
+print(len(X_test))
+
+```
+
 
 
 ## OUTPUT:
