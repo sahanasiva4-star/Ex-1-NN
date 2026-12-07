@@ -1,5 +1,5 @@
-<H3>Sahana S</H3>
-<H3>212225230236</H3>
+<H3>NAME: Sahana S</H3>
+<H3>REG NO: 212225230236</H3>
 <H3>EX. NO.1</H3>
 <H3>30.10.2026</H3>
 <H1 ALIGN =CENTER> Introduction to Kaggle and Data preprocessing</H1>
